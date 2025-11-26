@@ -1,0 +1,156 @@
+{
+	"info": {
+		"_postman_id": "9934ef27-d2ed-40bd-bb56-ed055097b23d",
+		"name": "Pre Request & Post Response",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "42605228",
+		"_collection_link": "https://xyz999-9963.postman.co/workspace/Project_30-05~3a7b26e3-ae21-43d4-8281-e9049da44f35/collection/42605228-9934ef27-d2ed-40bd-bb56-ed055097b23d?action=share&source=collection_link&creator=42605228"
+	},
+	"item": [
+		{
+			"name": "TC01_GetRequest",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"console.log(\"This is Pre Request for Testing Purpose-->\",pm.info.requestName);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.expect(pm.response.code, \"Expected 200 but got \" + pm.response.code).to.eql(200);\r",
+							"});\r",
+							"\r",
+							"console.log(\"This is my post response for Testing purpose-->\",pm.info.requestName);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "reqres-free-v1",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://reqres.in/api/users/2",
+					"protocol": "https",
+					"host": [
+						"reqres",
+						"in"
+					],
+					"path": [
+						"api",
+						"users",
+						"2"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "TC02_GetRequest",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"console.log(\"This is Pre Request for Testing purpose-->\",pm.info.requestName);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.expect(pm.response.code, \"Expected 200 but got \" + pm.response.code).to.eql(200);\r",
+							"});\r",
+							"\r",
+							"console.log(\"This is Post Response for Testing Purpose-->\",pm.info.requestName);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "reqres-free-v1",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://reqres.in/api/users?page=2",
+					"protocol": "https",
+					"host": [
+						"reqres",
+						"in"
+					],
+					"path": [
+						"api",
+						"users"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "2"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					"console.log(\"This is Pre Request for Testing purpose @Collection level\",pm.info.requestName);"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					"pm.test(\"Status code is 200\", function () {\r",
+					"    pm.expect(pm.response.code, \"Expected 200 but got \" + pm.response.code).to.eql(200);\r",
+					"});\r",
+					"\r",
+					"\r",
+					"\r",
+					"console.log(\"This is POST response for Testing purpose @Collection Level\",pm.info.requestName);"
+				]
+			}
+		}
+	]
+}
